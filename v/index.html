@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>روشتتك · CLINOSIS</title>
+<!--
+  CLINOSIS prescription page (SPEC §12.3, §20.16, §20.54, §26). Static files only:
+  the QR on the prescription opens  <this page>#/verify/<code>. The signature is
+  checked here, in the phone's browser, with the owner's public key; the patient
+  can turn the drugs into reminders on their own phone. The code after "#" is
+  never sent to any server, and nothing is stored.
+  Host it free on GitHub Pages (README.md); the program also serves it at /verify/.
+-->
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="-8 0 660 100" height="30" role="img" aria-label="CLINOSIS" style="direction:ltr"><path d="M75 20 A42 42 0 1 0 75 80" fill="none" stroke="#0F2A3A" stroke-width="16" stroke-linecap="round"/><path d="M108 8 V92 H158" fill="none" stroke="#0F2A3A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><rect x="186" y="8" width="22" height="84" rx="11" fill="#0F2A3A"/><rect x="186" y="50" width="22" height="42" rx="11" fill="#0E7C7B"/><rect x="186" y="50" width="22" height="20" fill="#0E7C7B"/><path d="M244 92 V8 L304 92 V8" fill="none" stroke="#0F2A3A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><circle cx="380" cy="50" r="40" fill="none" stroke="#0E7C7B" stroke-width="16"/><path d="M380 33 V67 M363 50 H397" stroke="#0F2A3A" stroke-width="12" stroke-linecap="round"/><path d="M500 24 C490 8 446 6 446 30 C446 52 500 46 500 70 C500 94 452 94 442 78" fill="none" stroke="#0F2A3A" stroke-width="16" stroke-linecap="round"/><rect x="532" y="8" width="22" height="84" rx="11" fill="#0F2A3A"/><rect x="532" y="50" width="22" height="42" rx="11" fill="#0E7C7B"/><rect x="532" y="50" width="22" height="20" fill="#0E7C7B"/><path d="M640 24 C630 8 586 6 586 30 C586 52 640 46 640 70 C640 94 592 94 582 78" fill="none" stroke="#0F2A3A" stroke-width="16" stroke-linecap="round"/></svg>
+      </header>
+  <div id="out"><section class="card"><div class="skeleton"></div><div class="skeleton"></div></section></div>
+  <footer>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    <span>البيانات دي مقروءة من الكود على موبايلك ومش متخزنة على أي سيرفر.</span>
+  </footer>
+</main>
+<script type="module" src="app.js?v=23"></script>
+</body>
+</html>
