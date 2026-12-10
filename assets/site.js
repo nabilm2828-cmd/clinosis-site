@@ -1,4 +1,4 @@
-// CLINOSIS website: menu, plan period switch, the "subscribe" dialog (demo or WhatsApp), header shadow, reveal on scroll.
+// CLINOSIS website: menu, the "subscribe" dialog (demo or WhatsApp), header shadow, reveal on scroll.
 // No cookies, no tracking, nothing sent anywhere.
 (() => {
   const W = window.CLINOSIS_WA || {}
@@ -22,12 +22,6 @@
   nav && nav.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false) })
   document.addEventListener('click', (e) => { if (nav && nav.classList.contains('open') && !nav.contains(e.target)) setMenu(false) })
 
-  // monthly / yearly prices
-  document.querySelectorAll('[data-period]').forEach((b) => b.addEventListener('click', () => {
-    const y = b.dataset.period === 'y'
-    document.querySelectorAll('[data-period]').forEach((o) => { const on = o === b; o.classList.toggle('on', on); o.setAttribute('aria-pressed', String(on)) })
-    document.querySelectorAll('.plan-price [data-m]').forEach((el) => { el.textContent = y ? el.dataset.y : el.dataset.m })
-  }))
 
   // subscribe dialog: two ways to start, both open WhatsApp with a ready message
   const dlg = document.getElementById('dlg')

@@ -137,24 +137,20 @@ html[dir=rtl] .shot-paper { transform: rotate(1.2deg); }
 .spec p { margin-top: 4px; font-size: 15px; color: var(--muted); line-height: 1.6; }
 
 /* plans */
-.period { display: flex; width: max-content; margin: -20px auto 36px; padding: 5px; gap: 4px; border-radius: 14px; background: #E9F0F0; }
-.period button { font: inherit; font-weight: 700; font-size: 15.5px; border: 0; background: transparent; color: var(--ink-2); padding: 9px 22px; border-radius: 10px; cursor: pointer; transition: background-color .18s, color .18s, box-shadow .18s; }
-.period button small { font-weight: 700; color: var(--teal); font-size: 13px; margin-inline-start: 4px; }
-.period button.on { background: #fff; color: var(--ink); box-shadow: 0 2px 8px rgba(15, 42, 58, .1); }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
 .plan { position: relative; display: flex; flex-direction: column; background: var(--card); border-radius: 20px; padding: 32px 28px; box-shadow: var(--shadow); border: 1.5px solid var(--line); }
 .plan-best { border-color: var(--teal); box-shadow: 0 20px 50px rgba(14, 124, 123, .18); }
 .plan-badge { position: absolute; top: -14px; inset-inline-start: 28px; background: var(--teal); color: #fff; font-weight: 700; font-size: 13.5px; padding: 4px 14px; border-radius: 999px; }
 .plan h3 { font-size: 24px; font-weight: 800; }
 .plan-for { margin-top: 4px; color: var(--muted); font-size: 15.5px; min-height: 3.2em; }
-.plan-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
-.plan-price b { font-size: 42px; font-weight: 800; line-height: 1; }
-.plan-price span { color: var(--muted); font-weight: 600; font-size: 15px; }
-.plan ul { list-style: none; margin: 0 0 28px; padding: 0; display: grid; gap: 12px; flex: 1; align-content: start; }
+.plan-for { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.plan ul { list-style: none; margin: 22px 0 24px; padding: 0; display: grid; gap: 12px; flex: 1; align-content: start; }
 .plan li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5; }
 .plan li .ic { color: var(--teal); margin-top: 2px; }
 .plan li.off { color: #A3B3BA; }
 .plan li.off .ic { color: #C5D1D5; }
+.plan-ask { padding-top: 20px; border-top: 1px solid var(--line); color: var(--ink-2); font-weight: 700; font-size: 15.5px; line-height: 1.6; }
+.plan-acts { display: grid; gap: 10px; margin-top: 14px; }
 .plan .btn { width: 100%; }
 .plans-note { margin-top: 28px; text-align: center; color: var(--muted); font-size: 15.5px; line-height: 1.9; }
 
