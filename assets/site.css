@@ -69,6 +69,11 @@ p { margin: 0; }
   border-bottom-color: rgba(14, 124, 123, calc(.35 + .65 * var(--solid, 1)));
   box-shadow: 0 8px 28px rgba(15, 42, 58, calc(.06 + .04 * var(--solid, 1))), inset 0 1px 0 rgba(255, 255, 255, .7); }
 .top .nav.open { background: #fff; }
+/* the small gap above the card: a frosted strip that blurs the page behind it and fades out */
+.top::before { content: ''; position: absolute; inset: 0 0 auto; height: 40px; pointer-events: none; z-index: -1;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); background: rgba(246, 249, 249, .55);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 12px, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 12px, transparent 100%); }
 .brand { display: flex; }
 .brand .wordmark { height: 26px; width: auto; }
 .nav { display: flex; gap: 4px; margin-inline-start: auto; }
