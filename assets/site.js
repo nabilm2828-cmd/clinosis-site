@@ -4,9 +4,13 @@
   const W = window.CLINOSIS_WA || {}
   const wa = (text) => `https://wa.me/${W.phone}?text=${encodeURIComponent(text)}`
 
-  // header shadow once the page moves
+  // header: solid white at the top of the page, glass after the first 140 px (owner, 15 Dec 2026)
   const top = document.querySelector('.top')
-  const onScroll = () => top && top.classList.toggle('scrolled', window.scrollY > 4)
+  const onScroll = () => {
+    if (!top) return
+    top.classList.toggle('scrolled', window.scrollY > 4)
+    top.style.setProperty('--solid', Math.max(0, 1 - window.scrollY / 140).toFixed(3))
+  }
   window.addEventListener('scroll', onScroll, { passive: true })
   onScroll()
 

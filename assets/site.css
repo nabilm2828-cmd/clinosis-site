@@ -62,7 +62,13 @@ p { margin: 0; }
 .top .top-in { display: flex; align-items: center; gap: 28px; height: 66px; width: auto; margin: 0;
   padding-inline: max(14px, calc((100% - 1200px) / 2)); background: #fff; border-radius: 18px;
   border-bottom: 3px solid var(--teal); box-shadow: 0 8px 28px rgba(15, 42, 58, .10); transition: box-shadow .2s; }
-.top.scrolled .top-in { box-shadow: 0 10px 30px rgba(15, 42, 58, .16); }
+/* glass while the page is scrolled: --solid (1 at the top, 0 after 140 px) is set by site.js */
+.top .top-in { background: rgba(255, 255, 255, calc(.55 + .45 * var(--solid, 1)));
+  -webkit-backdrop-filter: blur(calc(18px * (1 - var(--solid, 1)))) saturate(calc(1 + .6 * (1 - var(--solid, 1))));
+  backdrop-filter: blur(calc(18px * (1 - var(--solid, 1)))) saturate(calc(1 + .6 * (1 - var(--solid, 1))));
+  border-bottom-color: rgba(14, 124, 123, calc(.35 + .65 * var(--solid, 1)));
+  box-shadow: 0 8px 28px rgba(15, 42, 58, calc(.06 + .04 * var(--solid, 1))), inset 0 1px 0 rgba(255, 255, 255, .7); }
+.top .nav.open { background: #fff; }
 .brand { display: flex; }
 .brand .wordmark { height: 26px; width: auto; }
 .nav { display: flex; gap: 4px; margin-inline-start: auto; }
