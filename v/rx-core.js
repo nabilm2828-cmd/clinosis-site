@@ -9,6 +9,12 @@
 
 export const OWNER_PUBLIC_KEY = 'qmnoEHQx7Lzvadn5oBNUGyWkq+rhi24Hf/4l/NHPpG8='
 
+// Final review Low 7: licences whose prescription stamp must no longer be trusted (a PC stolen, a stamp
+// key leaked, a licence taken back). The owner adds the licence ID (e.g. 'CL-20261123-108C') and
+// publishes the site (node site/build.mjs && node site/publish.mjs): every paper signed with that
+// licence's stamp then shows "not valid", whatever its date. Empty = none revoked.
+export const REVOKED_LICENCES = []
+
 const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0))
 const b64url = (s) => b64(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (s.length % 4)) % 4))
 const toB64 = (b) => btoa(String.fromCharCode(...b))
@@ -47,6 +53,7 @@ export async function checkRx(code) {
     const msg = new Uint8Array([...enc.encode(glasses ? 'CLINOSIS-EYESIG1|' : report ? 'CLINOSIS-REPSIG1|' : 'CLINOSIS-RXSIG1|'), ...textBytes])
     if (!certOk || !(await edVerify(pub, msg, sig))) return { ok: false, reason: 'signature' }
   } catch { return { ok: false, reason: 'unsupported' } }
+  if (REVOKED_LICENCES.includes(lic)) return { ok: false, reason: 'revoked' }
   if (glasses) {
     const [, , no, day, dr, kind, patient, eyes, extra] = f
     const [odS = '', osS = ''] = eyes.split('\x1e')
