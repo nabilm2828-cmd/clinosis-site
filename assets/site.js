@@ -64,6 +64,77 @@
     else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus() }
   })
 
+  // pricing: two tabs (Clinics / Medical Centers) and one calculator that moves both plan cards
+  const tabs = [...document.querySelectorAll('.ptabs [role=tab]')]
+  const showTab = (tab, focus) => {
+    tabs.forEach((b) => {
+      const on = b === tab
+      b.setAttribute('aria-selected', String(on))
+      b.tabIndex = on ? 0 : -1
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on
+    })
+    if (focus) tab.focus()
+  }
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => showTab(b))
+    b.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); showTab(tabs[1 - i], true) } })
+  })
+  const toCenters = document.querySelector('[data-to-centers]')
+  toCenters && toCenters.addEventListener('click', () => { showTab(tabs[1], true); document.querySelector('.ptabs').scrollIntoView({ block: 'start' }) })
+
+  const calc = document.querySelector('[data-calc]')
+  if (calc) {
+    const box = { s: calc.querySelector('#calc-s'), d: calc.querySelector('#calc-d') }
+    const note = calc.querySelector('.calc-note')
+    const cards = [...document.querySelectorAll('[data-plan]')]
+    const sums = [...calc.querySelectorAll('[data-sum]')]
+    const v = { s: 1, d: 1 }
+    const num = (n) => n.toLocaleString('en-US')
+    const price = (c) => v.s * c.dataset.spec + (v.d - v.s) * c.dataset.extra
+    const draw = () => {
+      for (const k of ['s', 'd']) {
+        box[k].value = v[k]
+        const low = k === 's' ? 1 : v.s
+        calc.querySelector(`[data-step=${k}][data-by="-1"]`).disabled = v[k] <= low
+        calc.querySelector(`[data-step=${k}][data-by="1"]`).disabled = v[k] >= +box[k].dataset.max
+      }
+      const prices = cards.map(price)
+      cards.forEach((c, i) => {
+        c.querySelector('[data-price]').textContent = num(prices[i])
+        sums[i].textContent = num(prices[i])
+        c.querySelector('[data-plan-wa]').href = wa(c.dataset.msg.replace('{s}', v.s).replace('{d}', v.d).replace('{p}', num(prices[i])))
+        const diff = c.querySelector('[data-diff]')
+        if (diff) diff.textContent = diff.dataset.diff.replace('{n}', num(prices[i] - prices[0]))
+      })
+      calc.querySelectorAll('[data-preset]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preset === `${v.s},${v.d}`)))
+    }
+    // doctors never go under the number of specialties; the note lights when that rule moved a number
+    const set = (s, d) => {
+      const fit = (n, k) => Math.min(Math.max(Math.round(n) || 1, 1), +box[k].dataset.max)
+      v.s = fit(s, 's')
+      const want = fit(d, 'd')
+      v.d = Math.max(want, v.s)
+      note.classList.toggle('on', v.d !== want)
+      draw()
+    }
+    // Arabic and Persian digits are read too
+    const read = (x) => parseInt(x.value.replace(/[\u0660-\u0669]/g, (c) => c.charCodeAt(0) - 0x660).replace(/[\u06F0-\u06F9]/g, (c) => c.charCodeAt(0) - 0x6F0).replace(/\D/g, ''), 10)
+    calc.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => {
+      const by = +b.dataset.by
+      b.dataset.step === 's' ? set(v.s + by, v.d) : set(v.s, v.d + by)
+    }))
+    calc.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => set(...b.dataset.preset.split(',').map(Number))))
+    for (const k of ['s', 'd']) {
+      box[k].addEventListener('focus', () => box[k].select())
+      box[k].addEventListener('change', () => { const n = read(box[k]); k === 's' ? set(n, v.d) : set(v.s, n) })
+      box[k].addEventListener('keydown', (e) => {
+        const by = { ArrowUp: 1, ArrowDown: -1 }[e.key]
+        if (by) { e.preventDefault(); k === 's' ? set(v.s + by, v.d) : set(v.s, v.d + by) }
+      })
+    }
+    draw() // a page the browser restored starts from the same numbers as its boxes
+  }
+
   // gentle rise as sections come into view
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver((list) => list.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target) } }), { rootMargin: '0px 0px -8% 0px' })
