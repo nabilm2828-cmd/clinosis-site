@@ -85,7 +85,6 @@
   const calc = document.querySelector('[data-calc]')
   if (calc) {
     const box = { s: calc.querySelector('#calc-s'), d: calc.querySelector('#calc-d') }
-    const note = calc.querySelector('.calc-note')
     const cards = [...document.querySelectorAll('[data-plan]')]
     const sums = [...calc.querySelectorAll('[data-sum]')]
     const v = { s: 1, d: 1 }
@@ -106,15 +105,12 @@
         const diff = c.querySelector('[data-diff]')
         if (diff) diff.textContent = diff.dataset.diff.replace('{n}', num(prices[i] - prices[0]))
       })
-      calc.querySelectorAll('[data-preset]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.preset === `${v.s},${v.d}`)))
     }
-    // doctors never go under the number of specialties; the note lights when that rule moved a number
+    // doctors never go under the number of specialties
     const set = (s, d) => {
       const fit = (n, k) => Math.min(Math.max(Math.round(n) || 1, 1), +box[k].dataset.max)
       v.s = fit(s, 's')
-      const want = fit(d, 'd')
-      v.d = Math.max(want, v.s)
-      note.classList.toggle('on', v.d !== want)
+      v.d = Math.max(fit(d, 'd'), v.s)
       draw()
     }
     // Arabic and Persian digits are read too
@@ -123,7 +119,6 @@
       const by = +b.dataset.by
       b.dataset.step === 's' ? set(v.s + by, v.d) : set(v.s, v.d + by)
     }))
-    calc.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => set(...b.dataset.preset.split(',').map(Number))))
     for (const k of ['s', 'd']) {
       box[k].addEventListener('focus', () => box[k].select())
       box[k].addEventListener('change', () => { const n = read(box[k]); k === 's' ? set(n, v.d) : set(v.s, n) })
