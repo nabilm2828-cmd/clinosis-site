@@ -1,7 +1,7 @@
 // CLINOSIS prescription page: the pharmacist sees whether the prescription is
 // genuine (SPEC §20.16); the patient sees their drugs and sets medicine reminders
 // on their own phone (SPEC §20.54). Nothing leaves the phone.
-import { checkRx, drName, parseDays, parseDose, doseTimes, clock, firstDay, buildIcs, rxId, androidLinks, lensNum, transpose } from './rx-core.js?v=11'
+import { checkRx, drName, parseDays, parseDose, doseTimes, clock, firstDay, buildIcs, rxId, androidLinks, lensNum, transpose, doseText } from './rx-core.js?v=12'
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
 const $ = (sel, root = document) => root.querySelector(sel)
@@ -79,8 +79,8 @@ async function run() {
       <p class="rx-meta"><bdi>${esc(drName(r.doctor))}</bdi> · <span class="num">${esc(dmy(r.date))}</span> · <span class="num">RX-${esc(r.rxNo)}</span></p>
       <ol class="drugs">${r.drugs.map((d, i) => `
         <li><span class="drug"><span class="num">${i + 1}.</span> ${esc(d.name)}</span>
-          ${d.dose ? `<span class="dose" dir="auto">${esc(d.dose)}</span>` : ''}
-          ${d.duration ? `<span class="dur">المدة: <bdi>${esc(d.duration)}</bdi></span>` : ''}</li>`).join('')}</ol>
+          ${d.dose ? `<span class="dose" dir="auto">${esc(doseText(d.dose))}</span>` : ''}
+          ${d.duration ? `<span class="dur">المدة: <bdi>${esc(doseText(d.duration))}</bdi></span>` : ''}</li>`).join('')}</ol>
       <div id="remind"><button type="button" class="btn primary" id="open-remind">${bellIcon}<span>اضبط مواعيد الدوا</span></button></div>
       ${bookSlug ? `<a class="btn ghost" id="book-follow" href="${BOOK_SITE}/c/${bookSlug}" rel="noopener noreferrer">${calIcon}<span>احجز متابعة مع <bdi>${esc(drName(r.doctor))}</bdi></span></a>` : ''}
       <p class="note">للصيدلي: قارن الأدوية دي باللي مكتوب في الورقة. لو فيه اختلاف، الورقة اتعدّلت.</p>
@@ -106,7 +106,7 @@ function showReport(out, r) {
     const end = new Date(r.from + 'T00:00:00')
     end.setDate(end.getDate() + Number(r.days) - 1)
     const last = `${String(end.getDate()).padStart(2, '0')}/${String(end.getMonth() + 1).padStart(2, '0')}/${end.getFullYear()}`
-    line = `${r.kind === 'ob_maternity' ? 'إجازة وضع' : 'إجازة'} <span class="num">${esc(r.days)}</span> يوم، من <span class="num">${esc(dmy(r.from))}</span> لحد <span class="num">${esc(last)}</span>`
+    line = `${r.kind === 'ob_maternity' ? 'إجازة وضع' : 'إجازة'} ${dayWord(Number(r.days))}، من <span class="num">${esc(dmy(r.from))}</span> لحد <span class="num">${esc(last)}</span>`
   } else if (r.kind === 'fitness' && r.result) {
     line = `${esc(RESULT[r.result] || r.result)}${r.purpose ? ` لـ <bdi>${esc(r.purpose)}</bdi>` : ''}`
   }
@@ -198,7 +198,7 @@ function planRow(d, i) {
   const every = p.everyDays === 2 ? 'يوم بعد يوم' : p.everyDays === 7 ? 'مرة في الأسبوع' : 'في اليوم'
   return `
     <div class="plan ${p.on ? '' : 'off'}" data-row="${i}">
-      <div class="plan-name"><span class="drug">${esc(d.name)}</span>${d.dose ? `<span class="dose" dir="auto">${esc(d.dose)}</span>` : ''}</div>
+      <div class="plan-name"><span class="drug">${esc(d.name)}</span>${d.dose ? `<span class="dose" dir="auto">${esc(doseText(d.dose))}</span>` : ''}</div>
       ${p.prn ? '<p class="hint">مكتوب "عند اللزوم"، فمفيش تذكير. لو عايز تذكير اختار عدد المرات.</p>' : ''}
       <div class="chips" role="group" aria-label="كام مرة ${every}">${chips}</div>
       <div class="plan-foot">

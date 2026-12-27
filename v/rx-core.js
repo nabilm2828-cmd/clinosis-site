@@ -238,6 +238,14 @@ export function buildIcs({ rxNo, clinic, doctor, date = '', items, start, now = 
   return L.map(fold).join('\r\n') + '\r\n'
 }
 
+// English words with the numbers that belong to them ("1 amp IM", "500 mg"), or a range or a daily pattern ("5-7", "1+0+2").
+const NUM = '\\d+(?:[.,/]\\d+)*', EN = "(?:[A-Za-z\\u00B5][\\w\\u00B5.'/+-]*|" + NUM + "(?:%|[A-Za-z\\u00B5][\\w\\u00B5/.-]*))"
+const NUMS = `${NUM}(?:\\s?[-\\u2013\\u00D7*+]\\s?${NUM})+`
+const enRun = new RegExp(`(?:(?:${NUMS}|${NUM})\\s)?${EN}(?:\\s(?:(?:${NUMS}|${NUM})\\s)?${EN})*|${NUMS}`, 'g')
+/** An Arabic dose with English words or numbers inside, for reading: each such piece keeps its own left-to-right order
+ *  (the same as doseText in web/src/rxCode.ts; QA 6.3). */
+export const doseText = (s) => (/[\u0600-\u06FF]/.test(s) ? s.replace(enRun, (m) => `\u2066${m}\u2069`) : s.trim() && `\u2066${s}\u2069`)
+
 /**
  * Android: one link per dose time that opens the phone's own calendar app on a new,
  * already-filled repeating event (Android's standard "insert event" request; Chrome and
